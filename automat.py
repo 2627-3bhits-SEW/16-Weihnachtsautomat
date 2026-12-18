@@ -31,14 +31,20 @@ class Weihnachtsautomat:
         return geschenk
 
     # Issue 01 – hier die Methode ergänzen
+    def nachfuellen(self) -> bool:
+        if self.zustand != Zustand.LEER:
+            return False
 
+        self.geschenke = [Geschenk("Schockolade") for _ in range(3)]
+        self.zustand = Zustand.BEREIT
+        return True
 
 def main():
     automat = Weihnachtsautomat()
     print("Weihnachtsautomat")
     while True:
         print(f"Status: {automat.zustand.value} | Vorrat: {len(automat.geschenke)}")
-        wahl = input("[1] Geschenk holen | [0] Ende > ").strip()
+        wahl = input("[1] Geschenk holenn | [2] Nachfuellen | [0] Ende > ").strip()
         if wahl == "0":
             break
         elif wahl == "1":
@@ -48,6 +54,11 @@ def main():
             else:
                 print(f"Frohe Weihnachten! Dein Geschenk: {geschenk.name}")
         # Issue 01 – hier die zweite Menüoption ergänzen
+        elif wahl == "2":
+            if automat.nachfuellen():
+                print("Automat wurde mit 3 Geschenken nachgefüllt")
+            else:
+                print("Nachfüllen nicht möglich - Automat ist noch nicht leer.")
         else:
             print("Ungültige Eingabe.")
 

@@ -18,6 +18,7 @@ classDiagram
         +List~Geschenk~ geschenke
         +Zustand zustand
         +ausgeben() Geschenk
+        +nachfuellen() bool
     }
     class Zustand {
         <<enumeration>>
@@ -49,6 +50,17 @@ sequenceDiagram
         A-->>K: Geschenk
         K-->>B: Name des Geschenks
     end
+    %% GEÄNDERT (Issue 02): Menüwahl 2, Methodenaufruf und beide Rückmeldungen ergänzt
+    B->>K: Taste 2
+    K->>A: nachfuellen()
+    alt Automat war LEER
+        A-->>K: true
+        K-->>B: Automat wurde mit 3 Geschenken nachgefüllt.
+    else Vorrat noch vorhanden
+        A-->>K: false
+        K-->>B: Nachfüllen nicht möglich
+    end
+
 ```
 
 **Deine Begründung** – Woran erkennt die Konsole, welche Meldung sie anzeigen soll?
@@ -62,6 +74,11 @@ stateDiagram-v2
     AUSGABE --> BEREIT : Entnahme beendet [Vorrat > 0]
     AUSGABE --> LEER : Entnahme beendet [Vorrat == 0]
     LEER --> LEER : ausgeben() / None
+
+    LEER --> BEREIT : nachfüllen(leer) / true (3 Geschenke)
+    BEREIT --> BEREIT : nachfüllen() [nicht leer] / false
+    AUSGABE --> AUSGABE : nachfuellen [nicht leer]
+ / false
 ```
 
 AUSGABE dauert nur während des Methodenaufrufs. Die nächste Eingabe ist erst danach möglich.
